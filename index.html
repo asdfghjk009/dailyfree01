@@ -165,8 +165,6 @@ border-radius:13px;
 padding:15px;
 }
 
-/* FIRST OPEN NOTICE */
-
 .welcome-overlay{
 position:fixed;
 inset:0;
@@ -207,8 +205,6 @@ padding:16px;
 font-size:17px;
 }
 
-/* TASK DESIGN */
-
 .task h4{
 font-size:17px;
 color:#087a3d;
@@ -245,13 +241,10 @@ font-size:19px;
 .telegram-btn{
 background:#168bce;
 }
-
 </style>
 </head>
 
 <body>
-
-<!-- FIRST OPEN NOTICE -->
 
 <div class="welcome-overlay" id="welcomeOverlay">
 <div class="welcome-box">
@@ -279,8 +272,6 @@ background:#168bce;
 </header>
 
 <div class="container">
-
-<!-- HOME -->
 
 <section id="home" class="page active">
 
@@ -354,8 +345,6 @@ background:#168bce;
 
 </section>
 
-<!-- TASKS -->
-
 <section id="tasks" class="page">
 
 <div class="card">
@@ -365,8 +354,6 @@ background:#168bce;
 <p class="small">
 নিচের কাজগুলো সম্পন্ন করে আপনার রিওয়ার্ড অর্জনের সুযোগ নিন।
 </p>
-
-<!-- FACEBOOK TASK -->
 
 <div class="task">
 
@@ -386,8 +373,6 @@ onclick="openLink('https://www.facebook.com/share/1Cd1LkvVRi/')">
 
 </div>
 
-<!-- INSTAGRAM TASK -->
-
 <div class="task">
 
 <h4>📸 Instagram Follow</h4>
@@ -405,8 +390,6 @@ onclick="openLink('https://www.instagram.com/invites/contact/?utm_source=ig_cont
 
 </div>
 
-<!-- TELEGRAM -->
-
 <div class="task">
 
 <h4>✈ Telegram Official Channel</h4>
@@ -421,8 +404,6 @@ onclick="openLink('https://t.me/dailyfree01')">
 </button>
 
 </div>
-
-<!-- TRUST MESSAGE -->
 
 <div class="trust-box">
 
@@ -446,14 +427,12 @@ onclick="openLink('https://t.me/dailyfree01')">
 
 </section>
 
-<!-- WALLET -->
-
 <section id="wallet" class="page">
 
 <div class="card">
 <h3>💰 My Wallet</h3>
 <h2 id="walletBalance">৳0.00</h2>
-<p class="small">সর্বনিম্ন উইথড্র ৳১০০</p>
+<p class="small">সর্বনিম্ন উইথড্র ৳১৫০</p>
 </div>
 
 <div class="card">
@@ -471,7 +450,7 @@ onclick="openLink('https://t.me/dailyfree01')">
 <input id="number" type="tel" placeholder="01XXXXXXXXX">
 
 <label>টাকার পরিমাণ</label>
-<input id="amount" type="number" min="100" placeholder="Minimum ৳100">
+<input id="amount" type="number" min="150" placeholder="Minimum ৳150">
 
 <button class="full" onclick="withdraw()">
 SUBMIT WITHDRAW
@@ -485,8 +464,6 @@ SUBMIT WITHDRAW
 
 </section>
 
-<!-- HISTORY -->
-
 <section id="history" class="page">
 
 <div class="card">
@@ -499,8 +476,6 @@ SUBMIT WITHDRAW
 </div>
 
 </section>
-
-<!-- SUPPORT -->
 
 <section id="support" class="page">
 
@@ -525,8 +500,6 @@ onclick="openLink('https://t.me/dailyfree01')">
 </section>
 
 </div>
-
-<!-- BOTTOM MENU -->
 
 <nav>
 
@@ -556,7 +529,7 @@ onclick="openLink('https://t.me/dailyfree01')">
 
 const DAILY_LIMIT = 400;
 const REWARD_PER_AD = 0.04;
-const MIN_WITHDRAW = 100;
+const MIN_WITHDRAW = 150;
 
 const tg = window.Telegram?.WebApp;
 
@@ -565,7 +538,7 @@ tg.ready();
 tg.expand();
 }
 
-// FIRST OPEN NOTICE
+// WELCOME
 
 function closeWelcome(){
 document.getElementById("welcomeOverlay").style.display="none";
@@ -636,7 +609,7 @@ money(data.totalAds * REWARD_PER_AD);
 
 const btn = document.getElementById("watchBtn");
 
-btn.disabled = data.todayAds >= DAILY_LIMIT;
+btn.disabled = adRunning || data.todayAds >= DAILY_LIMIT;
 
 btn.innerText = data.todayAds >= DAILY_LIMIT
 ? "DAILY LIMIT COMPLETED"
@@ -665,7 +638,7 @@ list.innerHTML =
 
 }
 
-// REWARDED AD
+// REWARDED AD - 15 SECOND RULE
 
 let adRunning = false;
 
@@ -690,14 +663,46 @@ const message = document.getElementById("adMessage");
 
 adRunning = true;
 btn.disabled = true;
-message.innerText = "বিজ্ঞাপন লোড হচ্ছে...";
+
+let seconds = 15;
+let timerFinished = false;
+
+message.innerText = "বিজ্ঞাপন দেখুন। বাকি সময়: ১৫ সেকেন্ড";
+
+const timer = setInterval(() => {
+
+seconds--;
+
+message.innerText =
+"বিজ্ঞাপন দেখুন। বাকি সময়: " + seconds + " সেকেন্ড";
+
+if(seconds <= 0){
+clearInterval(timer);
+timerFinished = true;
+message.innerText =
+"১৫ সেকেন্ড পূর্ণ হয়েছে। বিজ্ঞাপন সম্পন্ন করুন...";
+}
+
+},1000);
 
 try{
 
+// Monetag ad completion
 await window.show_11701410();
 
-data.balance = Number(data.balance) + REWARD_PER_AD;
-data.todayEarn = Number(data.todayEarn) + REWARD_PER_AD;
+// 15 seconds must be completed first
+if(!timerFinished){
+throw new Error("Ad closed before 15 seconds");
+}
+
+// Credit reward after successful completion
+
+data.balance =
+Number(data.balance) + REWARD_PER_AD;
+
+data.todayEarn =
+Number(data.todayEarn) + REWARD_PER_AD;
+
 data.todayAds++;
 data.totalAds++;
 
@@ -710,17 +715,24 @@ date:new Date().toLocaleString()
 save();
 updateUI();
 
-message.innerText = "অভিনন্দন! আপনার রিওয়ার্ড যোগ হয়েছে।";
+message.innerText =
+"অভিনন্দন! আপনার ৳০.০৪ রিওয়ার্ড যোগ হয়েছে।";
+
 alert("অভিনন্দন! ৳0.04 যোগ হয়েছে।");
 
 }catch(error){
 
-message.innerText = "বিজ্ঞাপন সম্পন্ন হয়নি। আবার চেষ্টা করুন।";
-alert("বিজ্ঞাপন সম্পন্ন হয়নি। কোনো রিওয়ার্ড যোগ হয়নি।");
+message.innerText =
+"বিজ্ঞাপন সম্পন্ন হয়নি অথবা ১৫ সেকেন্ডের আগে বন্ধ হয়েছে।";
+
+alert("বিজ্ঞাপন সম্পন্ন হয়নি। কোনো টাকা যোগ হয়নি।");
 
 }finally{
 
+clearInterval(timer);
+
 adRunning = false;
+
 updateUI();
 
 }
@@ -731,17 +743,22 @@ updateUI();
 
 function withdraw(){
 
-const method = document.getElementById("method").value;
-const number = document.getElementById("number").value.trim();
-const amount = Number(document.getElementById("amount").value);
+const method =
+document.getElementById("method").value;
 
-if(!number || number.length < 11){
-alert("সঠিক মোবাইল নম্বর দিন।");
+const number =
+document.getElementById("number").value.trim();
+
+const amount =
+Number(document.getElementById("amount").value);
+
+if(!number || !/^01[0-9]{9}$/.test(number)){
+alert("সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন।");
 return;
 }
 
 if(!Number.isFinite(amount) || amount < MIN_WITHDRAW){
-alert("সর্বনিম্ন উইথড্র ৳১০০।");
+alert("সর্বনিম্ন উইথড্র ৳১৫০।");
 return;
 }
 
