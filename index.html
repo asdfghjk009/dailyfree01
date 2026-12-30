@@ -2,7 +2,8 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#eee0ff">
 <title>Daily Free</title>
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -10,832 +11,731 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
 body{
-font-family:Arial,sans-serif;
-background:#f1f7f2;
-color:#173b27;
-padding-bottom:105px;
+ font-family:Arial,sans-serif;
+ color:#241746;
+ background:linear-gradient(135deg,#f5e9ff,#dcbaff,#f4e5ff);
+ padding-bottom:100px;
 }
-
 header{
-background:linear-gradient(135deg,#087a3d,#20b765);
-color:white;
-padding:22px 15px;
-text-align:center;
-border-radius:0 0 22px 22px;
+ margin:15px 12px;
+ padding:14px;
+ border:1px solid white;
+ border-radius:50px;
+ background:#ffffffc9;
+ box-shadow:0 5px 20px #7c36b522;
+ display:flex;align-items:center;gap:12px;
+ position:sticky;top:5px;z-index:20;
 }
-
-header h2{font-size:25px}
-header p{font-size:13px;margin-top:7px}
-
-.container{
-padding:15px;
-max-width:500px;
-margin:auto;
+.logo{
+ width:55px;height:55px;border-radius:50%;
+ background:linear-gradient(135deg,#a34aff,#4c0ac4);
+ color:white;display:grid;place-items:center;
+ font-size:20px;font-weight:bold;
+ box-shadow:0 4px 15px #7131c966;
 }
-
-.card{
-background:white;
-border-radius:17px;
-padding:18px;
-margin-bottom:15px;
-box-shadow:0 4px 15px #0000000c;
+.brand{font-size:23px;font-weight:bold;flex:1}
+.header-btn{
+ width:44px;height:44px;border-radius:50%;
+ background:white;display:grid;place-items:center;
+ font-size:21px;
 }
-
-.balance{
-background:linear-gradient(135deg,#087a3d,#28bd70);
-color:white;
-text-align:center;
-padding:25px 15px;
-}
-
-.balance h1{
-font-size:36px;
-margin:12px;
-}
-
-button{
-border:0;
-border-radius:12px;
-padding:15px;
-background:#168b48;
-color:white;
-font-size:15px;
-font-weight:bold;
-cursor:pointer;
-}
-
-button:disabled{opacity:.5}
-
-.full{
-width:100%;
-margin-top:12px;
-}
-
-input,select{
-width:100%;
-padding:14px;
-margin:9px 0;
-border:1px solid #d5e3d8;
-border-radius:10px;
-font-size:15px;
-outline:none;
-}
-
-nav{
-position:fixed;
-bottom:0;
-left:0;
-right:0;
-background:white;
-display:flex;
-justify-content:space-around;
-align-items:center;
-padding:10px 3px;
-box-shadow:0 -4px 18px #00000012;
-z-index:100;
-}
-
-nav button{
-background:white;
-color:#168b48;
-padding:13px 5px;
-font-size:13px;
-flex:1;
-min-height:66px;
-border-radius:12px;
-margin:0 2px;
-}
-
-nav button.active{
-background:#e1f6e8;
-color:#087a3d;
-}
-
+.container{max-width:520px;margin:auto;padding:0 13px}
 .page{display:none}
 .page.active{display:block}
-
-h3{
-margin-bottom:13px;
-color:#168b48;
-font-size:18px;
+.card{
+ background:#ffffffdc;
+ border:1px solid white;
+ border-radius:28px;
+ padding:19px;
+ margin-bottom:16px;
+ box-shadow:0 5px 20px #7131c51a;
 }
-
-.small{
-font-size:13px;
-color:#666;
-margin-top:8px;
-line-height:1.6;
+.hero{
+ background:linear-gradient(120deg,#6813c5,#a43cf2,#5714b4);
+ color:white;border:0;padding:24px;
+ border-radius:30px;
 }
-
+.hero h2{font-size:22px;line-height:1.5}
+.hero p{font-size:14px;margin-top:8px;line-height:1.7}
+.pill{
+ display:inline-block;margin-top:14px;
+ padding:10px 16px;border-radius:30px;
+ background:#43117e88;border:1px solid #ffffff55;
+ font-weight:bold;
+}
+.balance{padding:23px}
+.balance h1{
+ color:#6722b9;font-size:45px;
+ margin:12px 0;
+}
+.small{font-size:13px;color:#777;line-height:1.7}
 .row{
-display:flex;
-justify-content:space-between;
-gap:10px;
-margin:12px 0;
-font-size:14px;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;margin:13px 0;
 }
-
+h3{font-size:19px;margin-bottom:15px}
+h4{font-size:17px;margin-bottom:7px}
+button{
+ border:0;cursor:pointer;font-weight:bold;
+ font-size:15px;border-radius:30px;
+ padding:14px 17px;color:white;
+ background:linear-gradient(135deg,#7924d8,#4e13ae);
+}
+button:disabled{opacity:.55;cursor:not-allowed}
+.full{width:100%;margin-top:12px}
+.gold{
+ background:linear-gradient(135deg,#ffbd18,#ed8100);
+ box-shadow:0 5px 15px #e88d0040;
+}
+.green{background:linear-gradient(135deg,#08c68d,#079b72)}
+.blue{background:linear-gradient(135deg,#3988f6,#1753d0)}
+.whitebtn{
+ background:white;color:#7022bd;
+ border:1px solid #e9d8ff;
+}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quick{
+ text-align:center;padding:17px 5px;
+ border-radius:24px;background:#ffffffdb;
+ border:1px solid white;
+ box-shadow:0 4px 15px #7131b51a;
+}
+.quick .emoji{font-size:28px;margin-bottom:9px}
+.quick b{font-size:14px}
+.stat{
+ text-align:center;padding:23px 10px;
+}
+.stat strong{display:block;font-size:27px;margin-top:12px;color:#7927cf}
+.adbox{text-align:center;padding:22px}
+.adicon{font-size:43px;margin:10px}
+.progress{
+ background:#e8dff1;height:12px;
+ border-radius:20px;overflow:hidden;margin:14px 0;
+}
+.progress span{
+ display:block;height:100%;
+ background:linear-gradient(90deg,#8429dc,#5013b5);
+ width:0%;
+}
 .task{
-border:1px solid #e1eee4;
-padding:16px;
-border-radius:12px;
-margin:12px 0;
+ display:flex;align-items:center;gap:12px;
+ padding:16px 12px;margin:12px 0;
+ background:#ffffffdc;border:1px solid white;
+ border-radius:23px;
 }
-
+.taskicon{
+ width:55px;height:55px;flex-shrink:0;
+ background:#e5f5ff;border-radius:18px;
+ display:grid;place-items:center;font-size:25px;
+}
+.taskinfo{flex:1;min-width:0}
+.taskinfo p{font-size:13px;color:#12a77e;margin-top:6px}
+.task button{padding:12px;font-size:12px}
+.refhero{text-align:center;padding:25px 16px}
+.refurl{
+ background:#40117d;color:white;
+ padding:15px 12px;border-radius:17px;
+ margin:20px 0;overflow-wrap:anywhere;font-size:13px;
+}
+.refbuttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .notice{
-background:#fff8df;
-border-left:5px solid #e5aa22;
-border-radius:12px;
-padding:16px;
-margin-bottom:15px;
-text-align:center;
+ padding:17px;border:1px solid #d9b9ff;
+ background:#f8f0ff;border-radius:20px;
+ margin:14px 0;line-height:1.7;
 }
-
-.notice b{
-color:#916000;
-font-size:18px;
+input,select{
+ width:100%;padding:15px;margin:9px 0 14px;
+ border:1px solid #d9c5ef;border-radius:14px;
+ background:#fff;font-size:15px;outline:none;
 }
-
-.adbox{
-background:#effaf2;
-border:1px solid #ccebd5;
-border-radius:13px;
-padding:15px;
+label{font-size:14px;font-weight:bold}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ display:flex;justify-content:space-around;
+ background:#ffffffed;
+ border-radius:28px 28px 0 0;
+ padding:12px 3px 9px;
+ box-shadow:0 -5px 20px #5d249522;
+ z-index:50;
 }
-
-.welcome-overlay{
-position:fixed;
-inset:0;
-background:linear-gradient(135deg,#087a3d,#20b765);
-z-index:9999;
-display:flex;
-align-items:center;
-justify-content:center;
-padding:22px;
+nav button{
+ background:transparent;color:#42316e;
+ padding:7px 2px;border-radius:12px;
+ flex:1;font-size:12px;
 }
-
+nav button span{display:block;font-size:25px;margin-bottom:4px}
+nav button.active{color:#8729db}
+nav button.active span{filter:drop-shadow(0 2px 3px #a875df)}
+.welcome{
+ position:fixed;inset:0;z-index:100;
+ display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(135deg,#791cce,#d9b4ff);
+ padding:20px;
+}
 .welcome-box{
-background:white;
-width:100%;
-max-width:400px;
-padding:28px 20px;
-border-radius:23px;
-text-align:center;
-box-shadow:0 10px 35px #0003;
+ background:white;padding:28px 20px;
+ border-radius:28px;text-align:center;
+ max-width:390px;width:100%;
 }
-
-.welcome-box h1{
-color:#087a3d;
-font-size:27px;
-margin-bottom:15px;
-}
-
-.welcome-box p{
-color:#555;
-font-size:15px;
-line-height:1.8;
-margin-bottom:18px;
-}
-
-.welcome-box button{
-width:100%;
-padding:16px;
-font-size:17px;
-}
-
-.task h4{
-font-size:17px;
-color:#087a3d;
-margin-bottom:8px;
-}
-
-.reward{
-color:#168b48;
-font-weight:bold;
-font-size:18px;
-margin-top:10px;
-}
-
-.task-btn{
-width:100%;
-margin-top:12px;
-}
-
-.trust-box{
-background:linear-gradient(135deg,#087a3d,#20b765);
-color:white;
-padding:20px;
-border-radius:15px;
-text-align:center;
-margin-top:18px;
-line-height:1.8;
-}
-
-.trust-box h3{
-color:white;
-font-size:19px;
-}
-
-.telegram-btn{
-background:#168bce;
-}
+.welcome-box h2{color:#7624c5;margin-bottom:15px}
+.welcome-box p{line-height:1.8;color:#555;margin-bottom:20px}
+.history-item{border-bottom:1px solid #eee;padding:13px 0}
 </style>
 </head>
 
 <body>
 
-<div class="welcome-overlay" id="welcomeOverlay">
-<div class="welcome-box">
-
-<h1>🌿 Welcome to Daily Free!</h1>
-
-<p>
-আমাদের Daily Free পরিবারের পক্ষ থেকে আপনাকে স্বাগতম। ❤️
-<br>
-এখানে বিজ্ঞাপন দেখে এবং বিভিন্ন Task সম্পন্ন করে আয় করার সুযোগ রয়েছে।
-<br>
-নিয়ম মেনে কাজ করুন এবং আপনার রিওয়ার্ড সংগ্রহ করুন।
-</p>
-
-<button onclick="closeWelcome()">
-🚀 START EARNING
-</button>
-
-</div>
+<div class="welcome" id="welcome">
+ <div class="welcome-box">
+  <div style="font-size:45px">👑</div>
+  <h2>Welcome to Daily Free!</h2>
+  <p>Daily Free পরিবারের পক্ষ থেকে আপনাকে স্বাগতম। ❤️<br>
+  বিজ্ঞাপন দেখুন, টাস্ক সম্পন্ন করুন এবং রিওয়ার্ড অর্জনের সুযোগ নিন।</p>
+  <button class="gold full" onclick="closeWelcome()">🚀 START EARNING</button>
+ </div>
 </div>
 
 <header>
-<h2>🌿 DAILY FREE</h2>
-<p>বিজ্ঞাপন দেখুন এবং আয় করুন ❤️</p>
+ <div class="logo">DF</div>
+ <div class="brand">Daily Free</div>
+ <div class="header-btn" onclick="openPage('support')">🎧</div>
+ <div class="header-btn" onclick="alert('কোনো নতুন নোটিশ নেই')">🔔</div>
 </header>
 
 <div class="container">
 
-<section id="home" class="page active">
+<!-- HOME -->
+<section class="page active" id="home">
 
-<div class="notice">
-<b>🎉 Welcome to Daily Free!</b>
-</div>
+ <div class="card" style="padding:12px;text-align:center">
+  🟢 LIVE &nbsp; Daily Free পরিবারের সঙ্গে থাকুন ❤️
+ </div>
 
-<div class="card balance">
-<p>💰 আপনার বর্তমান ব্যালেন্স</p>
-<h1 id="balance">৳0.00</h1>
-<p>Daily Free Earn</p>
-</div>
+ <div class="card hero">
+  <h2>ভিডিও দেখে এবং টাস্ক করে আয় করুন Daily Free-তে!</h2>
+  <p>বিভিন্ন কাজ সম্পন্ন করে রিওয়ার্ড সংগ্রহ করুন।</p>
+  <div class="pill">💳 Minimum Withdraw ৳150.00</div>
+ </div>
 
-<div class="card">
+ <div class="grid2">
+  <div class="quick" onclick="openPage('video')">
+   <div class="emoji">📹</div><b>ভিডিও আয়</b>
+  </div>
+  <div class="quick" onclick="openPage('tasks')">
+   <div class="emoji">☑️</div><b>টাস্ক ও ভিজিট</b>
+  </div>
+  <div class="quick" onclick="openPage('referral')">
+   <div class="emoji">👥</div><b>রেফার আয়</b>
+  </div>
+  <div class="quick" onclick="openPage('withdraw')">
+   <div class="emoji">👛</div><b>সহজ উইথড্র</b>
+  </div>
+ </div>
 
-<h3>📺 Watch Advertisement</h3>
+ <div class="card balance">
+  <div class="row">
+   <b>আপনার বর্তমান ব্যালেন্স</b><b>BDT</b>
+  </div>
+  <h1 id="balance">৳0.00</h1>
+  <div class="row">
+   <span>মোট উত্তোলন: ৳0.00</span>
+   <span>রেফারেল: 0 জন</span>
+  </div>
+ </div>
 
-<div class="adbox">
+ <div class="card">
+  <h3>🎁 দৈনিক ফ্রি বোনাস</h3>
+  <p class="small">প্রতিদিন অ্যাপে প্রবেশ করে বোনাস সংগ্রহ করুন।</p>
+  <button class="green full" onclick="dailyBonus()">🎁 বোনাস ক্লেইম করুন</button>
+ </div>
 
-<div class="row">
-<span>প্রতি বিজ্ঞাপনে আয়</span>
-<b>৳0.04</b>
-</div>
-
-<div class="row">
-<span>দৈনিক বিজ্ঞাপন সীমা</span>
-<b>400 Ads</b>
-</div>
-
-<div class="row">
-<span>আজ দেখেছেন</span>
-<b id="todayAds">0 / 400</b>
-</div>
-
-<div class="row">
-<span>আজকের আয়</span>
-<b id="todayEarn">৳0.00</b>
-</div>
-
-</div>
-
-<button class="full" id="watchBtn" onclick="watchAd()">
-▶ WATCH AD & EARN ৳0.04
-</button>
-
-<p class="small" id="adMessage">
-বিজ্ঞাপন সম্পন্ন হলে রিওয়ার্ড যোগ হবে।
-</p>
-
-</div>
-
-<div class="card">
-<h3>📊 Account Information</h3>
-
-<div class="row">
-<span>মোট বিজ্ঞাপন</span>
-<b id="totalAds">0</b>
-</div>
-
-<div class="row">
-<span>মোট আয়</span>
-<b id="totalEarn">৳0.00</b>
-</div>
-
-<div class="row">
-<span>দৈনিক সর্বোচ্চ আয়</span>
-<b>৳16.00</b>
-</div>
-
-</div>
+ <div class="card">
+  <h3>📢 অফিসিয়াল নোটিশ</h3>
+  <p class="small">📣 সকল আপডেট পেতে আমাদের Telegram চ্যানেলে যুক্ত থাকুন।</p>
+  <button class="blue full" onclick="openLink('https://t.me/dailyfree01')">✈ JOIN TELEGRAM</button>
+ </div>
 
 </section>
 
-<section id="tasks" class="page">
+<!-- VIDEO EARNING -->
+<section class="page" id="video">
 
-<div class="card">
+ <div class="card hero">
+  <h2>অ্যাড দেখে ইনকাম</h2>
+  <p>প্রতিটি বিজ্ঞাপন দেখার মাধ্যমে আপনার ওয়ালেটে টাকা যোগ হবে।</p>
+  <div class="pill">প্রতি বিজ্ঞাপনে আয়: ৳0.04</div>
+ </div>
 
-<h3>📋 Daily Free Tasks</h3>
+ <div class="card adbox">
+  <div class="adicon">🎬</div>
+  <h2>ভিডিও বিজ্ঞাপন দেখুন</h2>
+  <p class="small">বিজ্ঞাপন সম্পন্ন করে রিওয়ার্ড সংগ্রহ করুন।</p>
 
-<p class="small">
-নিচের কাজগুলো সম্পন্ন করে আপনার রিওয়ার্ড অর্জনের সুযোগ নিন।
-</p>
+  <div class="notice">
+   <div class="row">
+    <b>আজকের দেখা বিজ্ঞাপন:</b>
+    <b id="todayAds">0 / 400</b>
+   </div>
+   <div class="progress"><span id="progress"></span></div>
+   <div class="row">
+    <span>বাকি আছে: <b id="remaining">400</b> টি</span>
+    <span>আজকের আয়: <b id="todayEarn">৳0.00</b></span>
+   </div>
+  </div>
 
-<div class="task">
+  <button class="gold full" id="watchBtn" onclick="watchAd()">
+   👆 অ্যাড ক্লিক করুন (15S ভিজিট)
+  </button>
+  <p class="small" id="adMessage">বিজ্ঞাপন সম্পন্ন হলে রিওয়ার্ড যোগ হবে।</p>
+ </div>
 
-<h4>📘 Facebook ID Follow</h4>
-
-<p class="small">
-আমাদের Facebook প্রোফাইলে প্রবেশ করে Follow করুন।
-Daily Free পরিবারের সঙ্গে যুক্ত থাকুন।
-</p>
-
-<div class="reward">💰 Reward: ৳0.10</div>
-
-<button class="task-btn"
-onclick="openLink('https://www.facebook.com/share/1Cd1LkvVRi/')">
-📘 FOLLOW ON FACEBOOK
-</button>
-
-</div>
-
-<div class="task">
-
-<h4>📸 Instagram Follow</h4>
-
-<p class="small">
-আমাদের Instagram অ্যাকাউন্ট Follow করুন এবং আমাদের সঙ্গে যুক্ত থাকুন।
-</p>
-
-<div class="reward">💰 Reward: ৳0.10</div>
-
-<button class="task-btn"
-onclick="openLink('https://www.instagram.com/invites/contact/?utm_source=ig_contact_invite&utm_medium=copy_link&utm_content=x1e2qpc')">
-📸 FOLLOW ON INSTAGRAM
-</button>
-
-</div>
-
-<div class="task">
-
-<h4>✈ Telegram Official Channel</h4>
-
-<p class="small">
-Daily Free-এর সকল আপডেট এবং নতুন কাজের খবর পেতে আমাদের Official Channel-এ যুক্ত থাকুন।
-</p>
-
-<button class="task-btn telegram-btn"
-onclick="openLink('https://t.me/dailyfree01')">
-✈ JOIN OFFICIAL CHANNEL
-</button>
-
-</div>
-
-<div class="trust-box">
-
-<h3>❤️ Daily Free পরিবারের সঙ্গে থাকুন</h3>
-
-<p>
-আমাদের অ্যাপে কাজ করুন এবং নিয়ম মেনে রিওয়ার্ড অর্জন করুন।
-
-আমরা ব্যবহারকারীদের ১০০% পেমেন্ট দেওয়ার লক্ষ্য নিয়ে কাজ করছি।
-
-ভরসা রেখে কাজ করুন। আপনার পরিশ্রম আমাদের কাছে মূল্যবান।
-
-ইনশাআল্লাহ, সামনে আরও নতুন নতুন Task যুক্ত করা হবে।
-
-সবসময় আমাদের সঙ্গে থাকুন। ধন্যবাদ! ❤️
-</p>
-
-</div>
-
-</div>
+ <div class="card">
+  <h3>📺 বিজ্ঞাপন সংক্রান্ত নিয়ম</h3>
+  <p class="small">১. বিজ্ঞাপন শুরু করার পর অপেক্ষা করুন।<br>
+  ২. ১৫ সেকেন্ডের আগে বন্ধ করলে রিওয়ার্ড দেওয়া হবে না।<br>
+  ৩. বিজ্ঞাপন সম্পন্ন না হলে কোনো টাকা যোগ হবে না।</p>
+ </div>
 
 </section>
 
-<section id="wallet" class="page">
+<!-- TASKS -->
+<section class="page" id="tasks">
 
-<div class="card">
-<h3>💰 My Wallet</h3>
-<h2 id="walletBalance">৳0.00</h2>
-<p class="small">সর্বনিম্ন উইথড্র ৳১৫০</p>
-</div>
+ <div class="card hero">
+  <h2>🌐 ওয়েবসাইট ভিজিট ও টাস্ক</h2>
+  <p>নির্দেশনা অনুযায়ী কাজ সম্পন্ন করুন।</p>
+ </div>
 
-<div class="card">
+ <div class="task">
+  <div class="taskicon">🌐</div>
+  <div class="taskinfo">
+   <h4>Facebook Follow</h4>
+   <p>Reward ৳0.10</p>
+  </div>
+  <button class="blue" onclick="taskOpen('facebook','https://www.facebook.com/share/1Cd1LkvVRi/')">Visit</button>
+ </div>
 
-<h3>💳 Withdraw Request</h3>
+ <div class="task">
+  <div class="taskicon">📸</div>
+  <div class="taskinfo">
+   <h4>Instagram Follow</h4>
+   <p>Reward ৳0.10</p>
+  </div>
+  <button class="blue" onclick="taskOpen('instagram','https://www.instagram.com/invites/contact/?utm_source=ig_contact_invite&utm_medium=copy_link&utm_content=x1e2qpc')">Visit</button>
+ </div>
 
-<label>পেমেন্ট মাধ্যম</label>
+ <div class="task">
+  <div class="taskicon">✈️</div>
+  <div class="taskinfo">
+   <h4>Telegram Channel</h4>
+   <p>Official Channel</p>
+  </div>
+  <button class="blue" onclick="openLink('https://t.me/dailyfree01')">Visit</button>
+ </div>
 
-<select id="method">
-<option value="bKash">bKash</option>
-<option value="Nagad">Nagad</option>
-</select>
-
-<label>আপনার নম্বর</label>
-<input id="number" type="tel" placeholder="01XXXXXXXXX">
-
-<label>টাকার পরিমাণ</label>
-<input id="amount" type="number" min="150" placeholder="Minimum ৳150">
-
-<button class="full" onclick="withdraw()">
-SUBMIT WITHDRAW
-</button>
-
-<p class="small">
-উইথড্র আবেদন গ্রহণ ও প্রকৃত পেমেন্ট সম্পন্ন করার জন্য সার্ভার ও অ্যাডমিন সিস্টেম প্রয়োজন।
-</p>
-
-</div>
-
-</section>
-
-<section id="history" class="page">
-
-<div class="card">
-<h3>📜 Transaction History</h3>
-
-<div id="historyList">
-<p class="small">এখনো কোনো লেনদেন নেই।</p>
-</div>
-
-</div>
+ <div class="card">
+  <h3>📋 কাজের নিয়ম</h3>
+  <p class="small">কাজের লিংকে প্রবেশ করে নির্দেশনা অনুসরণ করুন। প্রকৃত টাস্ক যাচাইয়ের জন্য সার্ভার সংযোগ প্রয়োজন।</p>
+ </div>
 
 </section>
 
-<section id="support" class="page">
+<!-- REFERRAL -->
+<section class="page" id="referral">
 
-<div class="card">
+ <div class="card hero refhero">
+  <div style="font-size:45px">🎁</div>
+  <h2>বন্ধুদের ইনভাইট করুন</h2>
+  <p>আপনার বন্ধুদের Daily Free-তে আমন্ত্রণ জানান।</p>
+  <div class="pill">প্রতি সফল রেফারে ৳0.10</div>
 
-<h3>☎ Support Center</h3>
+  <div class="refurl" id="refLink">Telegram referral link</div>
 
-<p>কোনো সমস্যা হলে আমাদের অ্যাডমিনের সাথে যোগাযোগ করুন।</p>
+  <div class="refbuttons">
+   <button class="whitebtn" onclick="copyReferral()">📋 লিংক কপি</button>
+   <button class="green" onclick="shareReferral()">📤 শেয়ার করুন</button>
+  </div>
+ </div>
 
-<button class="full"
-onclick="openLink('https://t.me/httsdd1')">
-CONTACT ADMIN
-</button>
+ <div class="grid2">
+  <div class="card stat">
+   👥 <p>মোট রেফারেল</p>
+   <strong id="refCount">0 জন</strong>
+  </div>
+  <div class="card stat">
+   💰 <p>রেফার থেকে আয়</p>
+   <strong id="refEarn">৳0.00</strong>
+  </div>
+ </div>
 
-<button class="full telegram-btn"
-onclick="openLink('https://t.me/dailyfree01')">
-✈ OFFICIAL TELEGRAM CHANNEL
-</button>
+ <div class="card">
+  <h3>ℹ️ রেফারেল বোনাস পাওয়ার নিয়মাবলি</h3>
+  <p class="small">
+   ১. উপরের কপি বা শেয়ার বাটনে ক্লিক করে বন্ধুদের লিংক পাঠান।<br><br>
+   ২. আপনার লিংক থেকে বন্ধু যোগদান করবে।<br><br>
+   ৩. বন্ধু প্রয়োজনীয় কাজ সম্পন্ন করলে রেফারেল যাচাই করা যাবে।<br><br>
+   ৪. সফল রেফারেলের বোনাস সার্ভার থেকে প্রদান করতে হবে।
+  </p>
+ </div>
 
-</div>
+</section>
 
+<!-- WITHDRAW -->
+<section class="page" id="withdraw">
+
+ <div class="card balance">
+  <h3>💰 আপনার ওয়ালেট ব্যালেন্স</h3>
+  <h1 id="walletBalance">৳0.00</h1>
+  <p>Minimum Withdraw ৳150.00</p>
+ </div>
+
+ <div class="card">
+  <h3>💳 পেমেন্ট মেথড সিলেক্ট করুন</h3>
+
+  <div class="grid2">
+   <div class="quick" onclick="selectMethod('Mobile Recharge')">
+    <div class="emoji">📱</div><b>MOBILE RECHARGE</b>
+   </div>
+   <div class="quick" onclick="selectMethod('Nagad')">
+    <div class="emoji">🟠</div><b>NAGAD</b>
+   </div>
+   <div class="quick" style="grid-column:span 2" onclick="selectMethod('bKash')">
+    <div class="emoji">💗</div><b>BKASH</b>
+   </div>
+  </div>
+
+  <div class="notice">
+   🔒 <b>সেটআপ করা ওয়ালেট</b>
+   <p class="small">আপনার পেমেন্ট মাধ্যম নির্বাচন করুন।</p>
+  </div>
+
+  <label>পেমেন্ট মাধ্যম</label>
+  <select id="method">
+   <option value="bKash">bKash</option>
+   <option value="Nagad">Nagad</option>
+   <option value="Mobile Recharge">Mobile Recharge</option>
+  </select>
+
+  <label>আপনার নম্বর</label>
+  <input id="number" type="tel" placeholder="01XXXXXXXXX">
+
+  <label>উত্তোলন পরিমাণ (টাকা)</label>
+  <input id="amount" type="number" min="150" placeholder="Minimum ৳150">
+
+  <button class="gold full" onclick="withdraw()">💳 SUBMIT WITHDRAW</button>
+  <p class="small">উইথড্র আবেদন গ্রহণ ও প্রকৃত পেমেন্টের জন্য নিরাপদ সার্ভার এবং অ্যাডমিন অনুমোদন প্রয়োজন।</p>
+ </div>
+
+</section>
+
+<!-- SUPPORT -->
+<section class="page" id="support">
+ <div class="card">
+  <h3>🎧 24/7 Help & Support</h3>
+  <p class="small">কোনো সমস্যা হলে অ্যাডমিনের সঙ্গে যোগাযোগ করুন।</p>
+  <button class="blue full" onclick="openLink('https://t.me/httsdd1')">💬 কথা বলুন</button>
+  <button class="green full" onclick="openLink('https://t.me/dailyfree01')">✈ Telegram Channel</button>
+ </div>
+</section>
+
+<!-- HISTORY -->
+<section class="page" id="history">
+ <div class="card">
+  <h3>📜 Transaction History</h3>
+  <div id="historyList" class="small">এখনো কোনো লেনদেন নেই।</div>
+ </div>
 </section>
 
 </div>
 
 <nav>
-
-<button class="active" onclick="showPage('home',this)">
-🏠<br>Home
-</button>
-
-<button onclick="showPage('tasks',this)">
-📋<br>Tasks
-</button>
-
-<button onclick="showPage('wallet',this)">
-💰<br>Wallet
-</button>
-
-<button onclick="showPage('history',this)">
-📜<br>History
-</button>
-
-<button onclick="showPage('support',this)">
-☎<br>Support
-</button>
-
+ <button class="active" onclick="openPage('home',this)">
+  <span>🏠</span>হোম
+ </button>
+ <button onclick="openPage('video',this)">
+  <span>📹</span>ভিডিও আয়
+ </button>
+ <button onclick="openPage('tasks',this)">
+  <span>☑️</span>টাস্ক
+ </button>
+ <button onclick="openPage('referral',this)">
+  <span>👥</span>রেফার
+ </button>
+ <button onclick="openPage('withdraw',this)">
+  <span>👛</span>উইথড্র
+ </button>
 </nav>
 
 <script>
+const DAILY_LIMIT=400;
+const REWARD_PER_AD=0.04;
+const MIN_WITHDRAW=150;
+const REF_REWARD=0.10;
 
-const DAILY_LIMIT = 400;
-const REWARD_PER_AD = 0.04;
-const MIN_WITHDRAW = 150;
-
-const tg = window.Telegram?.WebApp;
-
-if(tg){
-tg.ready();
-tg.expand();
-}
-
-// WELCOME
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();}
 
 function closeWelcome(){
-document.getElementById("welcomeOverlay").style.display="none";
+ document.getElementById('welcome').style.display='none';
 }
 
-// ACCOUNT DATA
+function openPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ else{
+  document.querySelectorAll('nav button').forEach(b=>{
+   if(b.getAttribute('onclick')?.includes("'"+id+"'"))b.classList.add('active');
+  });
+ }
+ window.scrollTo(0,0);
+}
 
-let data = JSON.parse(
-localStorage.getItem("dailyFreeAccount_v1") || "null"
-);
+function openLink(url){
+ if(tg)tg.openLink(url);
+ else window.open(url,'_blank');
+}
+
+function money(n){return '৳'+Number(n||0).toFixed(2);}
+
+let data=JSON.parse(localStorage.getItem('dailyFreeAccount_v1')||'null');
 
 if(!data){
-data = {
-balance:0,
-totalAds:0,
-todayAds:0,
-todayEarn:0,
-date:new Date().toDateString(),
-history:[]
-};
+ data={
+  balance:0,totalAds:0,todayAds:0,todayEarn:0,
+  date:new Date().toDateString(),
+  history:[],taskDone:[],bonusDate:''
+ };
 }
 
+if(!Array.isArray(data.history))data.history=[];
+if(!Array.isArray(data.taskDone))data.taskDone=[];
+
 function save(){
-localStorage.setItem(
-"dailyFreeAccount_v1",
-JSON.stringify(data)
-);
+ localStorage.setItem('dailyFreeAccount_v1',JSON.stringify(data));
 }
 
 function checkDate(){
-
-const today = new Date().toDateString();
-
-if(data.date !== today){
-data.date = today;
-data.todayAds = 0;
-data.todayEarn = 0;
-save();
+ if(data.date!==new Date().toDateString()){
+  data.date=new Date().toDateString();
+  data.todayAds=0;
+  data.todayEarn=0;
+  save();
+ }
 }
 
-}
-
-function money(value){
-return "৳" + Number(value || 0).toFixed(2);
+function addHistory(type,amount){
+ data.history.push({
+  type:type,
+  amount:amount,
+  date:new Date().toLocaleString()
+ });
 }
 
 function updateUI(){
+ checkDate();
 
-checkDate();
+ document.getElementById('balance').innerText=money(data.balance);
+ document.getElementById('walletBalance').innerText=money(data.balance);
+ document.getElementById('todayAds').innerText=data.todayAds+' / '+DAILY_LIMIT;
+ document.getElementById('todayEarn').innerText=money(data.todayEarn);
+ document.getElementById('remaining').innerText=Math.max(0,DAILY_LIMIT-data.todayAds);
+ document.getElementById('progress').style.width=Math.min(100,data.todayAds/DAILY_LIMIT*100)+'%';
 
-document.getElementById("balance").innerText =
-money(data.balance);
+ let btn=document.getElementById('watchBtn');
+ btn.disabled=adRunning||data.todayAds>=DAILY_LIMIT;
+ btn.innerText=data.todayAds>=DAILY_LIMIT?'আজকের সীমা শেষ':'👆 অ্যাড ক্লিক করুন (15S ভিজিট)';
 
-document.getElementById("walletBalance").innerText =
-money(data.balance);
+ document.getElementById('refCount').innerText='0 জন';
+ document.getElementById('refEarn').innerText=money(0);
 
-document.getElementById("todayAds").innerText =
-data.todayAds + " / " + DAILY_LIMIT;
-
-document.getElementById("todayEarn").innerText =
-money(data.todayEarn);
-
-document.getElementById("totalAds").innerText =
-data.totalAds;
-
-document.getElementById("totalEarn").innerText =
-money(data.totalAds * REWARD_PER_AD);
-
-const btn = document.getElementById("watchBtn");
-
-btn.disabled = adRunning || data.todayAds >= DAILY_LIMIT;
-
-btn.innerText = data.todayAds >= DAILY_LIMIT
-? "DAILY LIMIT COMPLETED"
-: "▶ WATCH AD & EARN ৳0.04";
-
-const list = document.getElementById("historyList");
-
-if(data.history.length){
-
-list.innerHTML = data.history.slice().reverse().map(item =>
-
-`<div class="task">
-<b>${item.type}</b>
-<p>${item.amount}</p>
-<p class="small">${item.date}</p>
-</div>`
-
-).join("");
-
-}else{
-
-list.innerHTML =
-'<p class="small">এখনো কোনো লেনদেন নেই।</p>';
-
+ document.getElementById('historyList').innerHTML=data.history.length?
+ data.history.slice().reverse().map(x=>
+ '<div class="history-item"><b>'+x.type+'</b><br>'+x.amount+'<br><small>'+x.date+'</small></div>'
+ ).join(''):'এখনো কোনো লেনদেন নেই।';
 }
 
-}
-
-// REWARDED AD - 15 SECOND RULE
-
-let adRunning = false;
+// MONETAG REWARDED INTERSTITIAL
+let adRunning=false;
 
 async function watchAd(){
+ checkDate();
+ if(adRunning)return;
 
-checkDate();
+ if(data.todayAds>=DAILY_LIMIT){
+  alert('আজকের বিজ্ঞাপন সীমা শেষ!');
+  return;
+ }
 
-if(adRunning) return;
+ if(typeof window.show_11701410!=='function'){
+  alert('Monetag বিজ্ঞাপন লোড হয়নি। কিছুক্ষণ পর চেষ্টা করুন।');
+  return;
+ }
 
-if(data.todayAds >= DAILY_LIMIT){
-alert("আজকের ৪০০টি বিজ্ঞাপনের সীমা শেষ!");
-return;
+ adRunning=true;
+ updateUI();
+
+ let seconds=15;
+ let timerFinished=false;
+ const message=document.getElementById('adMessage');
+ message.innerText='বিজ্ঞাপন দেখুন। বাকি সময়: 15 সেকেন্ড';
+
+ const timer=setInterval(()=>{
+  seconds--;
+  message.innerText='বিজ্ঞাপন দেখুন। বাকি সময়: '+Math.max(0,seconds)+' সেকেন্ড';
+  if(seconds<=0){
+   timerFinished=true;
+   clearInterval(timer);
+   message.innerText='১৫ সেকেন্ড পূর্ণ হয়েছে। বিজ্ঞাপন সম্পন্ন করুন...';
+  }
+ },1000);
+
+ try{
+  await window.show_11701410();
+
+  if(!timerFinished){
+   throw new Error('15 second not completed');
+  }
+
+  data.balance=Number(data.balance)+REWARD_PER_AD;
+  data.todayEarn=Number(data.todayEarn)+REWARD_PER_AD;
+  data.todayAds++;
+  data.totalAds++;
+
+  addHistory('Advertisement Reward', '+ '+money(REWARD_PER_AD));
+  save();
+
+  message.innerText='অভিনন্দন! আপনার রিওয়ার্ড যোগ হয়েছে।';
+  alert('অভিনন্দন! '+money(REWARD_PER_AD)+' যোগ হয়েছে।');
+
+ }catch(e){
+  message.innerText='বিজ্ঞাপন সম্পন্ন হয়নি। কোনো টাকা যোগ হয়নি।';
+  alert('বিজ্ঞাপন সম্পন্ন হয়নি অথবা ১৫ সেকেন্ডের আগে বন্ধ হয়েছে।');
+ }finally{
+  clearInterval(timer);
+  adRunning=false;
+  updateUI();
+ }
 }
 
-if(typeof window.show_11701410 !== "function"){
-alert("Monetag বিজ্ঞাপন লোড হয়নি। কিছুক্ষণ পরে চেষ্টা করুন।");
-return;
+// REWARDED POPUP - NO REWARD
+async function popupAd(){
+ if(typeof window.show_11701410!=='function')return;
+ try{
+  await window.show_11701410('pop');
+ }catch(e){
+  console.log('Popup ad error',e);
+ }
 }
 
-const btn = document.getElementById("watchBtn");
-const message = document.getElementById("adMessage");
+// TASK VISIT
+let taskTimers={};
 
-adRunning = true;
-btn.disabled = true;
+function taskOpen(id,url){
+ if(data.taskDone.includes(id)){
+  alert('এই কাজটি ইতিমধ্যে সম্পন্ন হয়েছে।');
+  return;
+ }
 
-let seconds = 15;
-let timerFinished = false;
-
-message.innerText = "বিজ্ঞাপন দেখুন। বাকি সময়: ১৫ সেকেন্ড";
-
-const timer = setInterval(() => {
-
-seconds--;
-
-message.innerText =
-"বিজ্ঞাপন দেখুন। বাকি সময়: " + seconds + " সেকেন্ড";
-
-if(seconds <= 0){
-clearInterval(timer);
-timerFinished = true;
-message.innerText =
-"১৫ সেকেন্ড পূর্ণ হয়েছে। বিজ্ঞাপন সম্পন্ন করুন...";
+ openLink(url);
+ alert('লিংক ভিজিট করুন। কাজ যাচাইয়ের জন্য সার্ভার সংযোগ প্রয়োজন।');
 }
 
-},1000);
-
-try{
-
-// Monetag ad completion
-await window.show_11701410();
-
-// 15 seconds must be completed first
-if(!timerFinished){
-throw new Error("Ad closed before 15 seconds");
+// DAILY BONUS - local demo
+function dailyBonus(){
+ const today=new Date().toDateString();
+ if(data.bonusDate===today){
+  alert('আজকের বোনাস ইতিমধ্যে নেওয়া হয়েছে।');
+  return;
+ }
+ data.bonusDate=today;
+ save();
+ alert('বোনাস রিওয়ার্ডের জন্য সার্ভার যাচাই প্রয়োজন।');
 }
 
-// Credit reward after successful completion
-
-data.balance =
-Number(data.balance) + REWARD_PER_AD;
-
-data.todayEarn =
-Number(data.todayEarn) + REWARD_PER_AD;
-
-data.todayAds++;
-data.totalAds++;
-
-data.history.push({
-type:"Advertisement Reward",
-amount:"+ " + money(REWARD_PER_AD),
-date:new Date().toLocaleString()
-});
-
-save();
-updateUI();
-
-message.innerText =
-"অভিনন্দন! আপনার ৳০.০৪ রিওয়ার্ড যোগ হয়েছে।";
-
-alert("অভিনন্দন! ৳0.04 যোগ হয়েছে।");
-
-}catch(error){
-
-message.innerText =
-"বিজ্ঞাপন সম্পন্ন হয়নি অথবা ১৫ সেকেন্ডের আগে বন্ধ হয়েছে।";
-
-alert("বিজ্ঞাপন সম্পন্ন হয়নি। কোনো টাকা যোগ হয়নি।");
-
-}finally{
-
-clearInterval(timer);
-
-adRunning = false;
-
-updateUI();
-
+// REFERRAL
+function referralURL(){
+ let userId=tg?.initDataUnsafe?.user?.id||'USER';
+ return 'https://t.me/DailyFree01_bot?start=ref_'+userId;
 }
 
+document.getElementById('refLink').innerText=referralURL();
+
+function copyReferral(){
+ const link=referralURL();
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(link).then(()=>alert('রেফার লিংক কপি হয়েছে!'));
+ }else{
+  prompt('লিংক কপি করুন',link);
+ }
 }
 
-// WITHDRAW
+function shareReferral(){
+ const link=referralURL();
+ const text='Daily Free-তে যুক্ত হোন: '+link;
+ if(tg&&tg.openTelegramLink){
+  tg.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent('Daily Free-তে যুক্ত হোন!'));
+ }else{
+  window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+ }
+}
+
+// WITHDRAW DEMO
+function selectMethod(method){
+ document.getElementById('method').value=method;
+ document.getElementById('method').scrollIntoView({behavior:'smooth'});
+}
 
 function withdraw(){
+ const method=document.getElementById('method').value;
+ const number=document.getElementById('number').value.trim();
+ const amount=Number(document.getElementById('amount').value);
 
-const method =
-document.getElementById("method").value;
+ if(!/^01[0-9]{9}$/.test(number)){
+  alert('সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন।');
+  return;
+ }
+ if(!Number.isFinite(amount)||amount<MIN_WITHDRAW){
+  alert('সর্বনিম্ন উইথড্র ৳১৫০।');
+  return;
+ }
+ if(amount>Number(data.balance)){
+  alert('আপনার ব্যালেন্স পর্যাপ্ত নয়।');
+  return;
+ }
 
-const number =
-document.getElementById("number").value.trim();
-
-const amount =
-Number(document.getElementById("amount").value);
-
-if(!number || !/^01[0-9]{9}$/.test(number)){
-alert("সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন।");
-return;
+ alert('উইথড্র সিস্টেমে Firebase ও Admin approval সংযোগ প্রয়োজন। আবেদন এখনো জমা হয়নি।');
 }
 
-if(!Number.isFinite(amount) || amount < MIN_WITHDRAW){
-alert("সর্বনিম্ন উইথড্র ৳১৫০।");
-return;
-}
-
-if(amount > data.balance){
-alert("আপনার ব্যালেন্স পর্যাপ্ত নয়।");
-return;
-}
-
-alert("ডেমো আবেদন তৈরি হয়েছে। প্রকৃত পেমেন্টের জন্য সার্ভার সংযোগ প্রয়োজন।");
-
-}
-
-// PAGE NAVIGATION
-
-function showPage(page,button){
-
-document.querySelectorAll(".page").forEach(p=>{
-p.classList.remove("active");
-});
-
-document.getElementById(page).classList.add("active");
-
-document.querySelectorAll("nav button").forEach(b=>{
-b.classList.remove("active");
-});
-
-if(button) button.classList.add("active");
-
-}
-
-// OPEN LINKS
-
-function openLink(url){
-
-if(tg){
-tg.openLink(url);
-}else{
-window.open(url,"_blank");
-}
-
-}
-
-// AUTOMATIC IN-APP INTERSTITIAL
-
+// IN-APP INTERSTITIAL
 function startInAppAds(){
-
-if(typeof window.show_11701410 !== "function"){
-console.log("Monetag SDK not ready for In-App Ads");
-return;
+ if(typeof window.show_11701410!=='function'){
+  console.log('Monetag SDK not ready');
+  return;
+ }
+ try{
+  window.show_11701410({
+   type:'inApp',
+   inAppSettings:{
+    frequency:2,
+    capping:0.1,
+    interval:30,
+    timeout:5,
+    everyPage:false
+   }
+  });
+ }catch(e){
+  console.log('In-app ad error',e);
+ }
 }
-
-try{
-
-window.show_11701410({
-type:"inApp",
-inAppSettings:{
-frequency:2,
-capping:0.1,
-interval:30,
-timeout:5,
-everyPage:false
-}
-});
-
-}catch(error){
-
-console.log("In-App Ad Error:",error);
-
-}
-
-}
-
-// INITIALIZE
 
 updateUI();
-startInAppAds();
 
+window.addEventListener('load',()=>{
+ setTimeout(startInAppAds,3000);
+});
 </script>
 
 </body>
