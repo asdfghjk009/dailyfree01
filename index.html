@@ -214,7 +214,7 @@ nav button.active span{filter:drop-shadow(0 2px 3px #a875df)}
  <div class="card hero">
   <h2>ভিডিও দেখে এবং টাস্ক করে আয় করুন Daily Free-তে!</h2>
   <p>বিভিন্ন কাজ সম্পন্ন করে রিওয়ার্ড সংগ্রহ করুন।</p>
-  <div class="pill">💳 Minimum Withdraw ৳80.00</div>
+  <div class="pill">💳 Minimum Withdraw ৳50.00</div>
  </div>
 
  <div class="grid2">
@@ -273,11 +273,11 @@ nav button.active span{filter:drop-shadow(0 2px 3px #a875df)}
   <div class="notice">
    <div class="row">
     <b>আজকের দেখা বিজ্ঞাপন:</b>
-    <b id="todayAds">0 / 200</b>
+    <b id="todayAds">0 / 50</b>
    </div>
    <div class="progress"><span id="progress"></span></div>
    <div class="row">
-    <span>বাকি আছে: <b id="remaining">200</b> টি</span>
+    <span>বাকি আছে: <b id="remaining">50</b> টি</span>
     <span>আজকের আয়: <b id="todayEarn">৳0.00</b></span>
    </div>
   </div>
@@ -382,7 +382,7 @@ nav button.active span{filter:drop-shadow(0 2px 3px #a875df)}
  <div class="card balance">
   <h3>💰 আপনার ওয়ালেট ব্যালেন্স</h3>
   <h1 id="walletBalance">৳0.00</h1>
-  <p>Minimum Withdraw ৳80.00</p>
+  <p>Minimum Withdraw ৳50.00</p>
  </div>
 
  <div class="card">
@@ -416,7 +416,7 @@ nav button.active span{filter:drop-shadow(0 2px 3px #a875df)}
   <input id="number" type="tel" placeholder="01XXXXXXXXX">
 
   <label>উত্তোলন পরিমাণ (টাকা)</label>
-  <input id="amount" type="number" min="80" placeholder="Minimum ৳80">
+  <input id="amount" type="number" min="50" placeholder="Minimum ৳50">
 
   <button class="gold full" onclick="withdraw()">💳 SUBMIT WITHDRAW</button>
   <p class="small">উইথড্র আবেদন গ্রহণ ও প্রকৃত পেমেন্টের জন্য নিরাপদ সার্ভার এবং অ্যাডমিন অনুমোদন প্রয়োজন।</p>
@@ -461,9 +461,9 @@ nav button.active span{filter:drop-shadow(0 2px 3px #a875df)}
 </nav>
 
 <script>
-const DAILY_LIMIT=200;
+const DAILY_LIMIT=50;
 const REWARD_PER_AD=0.04;
-const MIN_WITHDRAW=80;
+const MIN_WITHDRAW=50;
 const REF_REWARD=0.10;
 
 const tg=window.Telegram?.WebApp;
@@ -691,7 +691,7 @@ function withdraw(){
   return;
  }
  if(!Number.isFinite(amount)||amount<MIN_WITHDRAW){
-  alert('সর্বনিম্ন উইথড্র ৳৮০।');
+  alert('সর্বনিম্ন উইথড্র ৳৫০।');
   return;
  }
  if(amount>Number(data.balance)){
