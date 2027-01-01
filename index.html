@@ -13,64 +13,26 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{
- font-family:Arial,sans-serif;color:#241746;
- background:linear-gradient(135deg,#f5e9ff,#dcbaff,#f4e5ff);
- padding-bottom:100px
-}
-header{
- margin:15px 12px;padding:14px;
- border:1px solid white;border-radius:50px;
- background:#ffffffc9;box-shadow:0 5px 20px #7c36b522;
- display:flex;align-items:center;gap:12px;
- position:sticky;top:5px;z-index:20
-}
-.logo{
- width:55px;height:55px;border-radius:50%;
- background:linear-gradient(135deg,#a34aff,#4c0ac4);
- color:white;display:grid;place-items:center;
- font-size:20px;font-weight:bold
-}
+body{font-family:Arial,sans-serif;color:#241746;background:linear-gradient(135deg,#f5e9ff,#dcbaff,#f4e5ff);padding-bottom:100px}
+header{margin:15px 12px;padding:14px;border:1px solid white;border-radius:50px;background:#ffffffc9;box-shadow:0 5px 20px #7c36b522;display:flex;align-items:center;gap:12px;position:sticky;top:5px;z-index:20}
+.logo{width:55px;height:55px;border-radius:50%;background:linear-gradient(135deg,#a34aff,#4c0ac4);color:white;display:grid;place-items:center;font-size:20px;font-weight:bold}
 .brand{font-size:23px;font-weight:bold;flex:1}
-.header-btn{
- width:44px;height:44px;border-radius:50%;
- background:white;display:grid;place-items:center;
- font-size:21px;cursor:pointer
-}
+.header-btn{width:44px;height:44px;border-radius:50%;background:white;display:grid;place-items:center;font-size:21px;cursor:pointer}
 .container{max-width:520px;margin:auto;padding:0 13px}
 .page{display:none}
 .page.active{display:block}
-.card{
- background:#ffffffdc;border:1px solid white;
- border-radius:28px;padding:19px;margin-bottom:16px;
- box-shadow:0 5px 20px #7131c51a
-}
-.hero{
- background:linear-gradient(120deg,#6813c5,#a43cf2,#5714b4);
- color:white;border:0;padding:24px;border-radius:30px
-}
+.card{background:#ffffffdc;border:1px solid white;border-radius:28px;padding:19px;margin-bottom:16px;box-shadow:0 5px 20px #7131c51a}
+.hero{background:linear-gradient(120deg,#6813c5,#a43cf2,#5714b4);color:white;border:0;padding:24px;border-radius:30px}
 .hero h2{font-size:22px;line-height:1.5}
 .hero p{font-size:14px;margin-top:8px;line-height:1.7}
-.pill{
- display:inline-block;margin-top:14px;padding:10px 16px;
- border-radius:30px;background:#43117e88;
- border:1px solid #ffffff55;font-weight:bold
-}
+.pill{display:inline-block;margin-top:14px;padding:10px 16px;border-radius:30px;background:#43117e88;border:1px solid #ffffff55;font-weight:bold}
 .balance{padding:23px}
 .balance h1{color:#6722b9;font-size:45px;margin:12px 0}
 .small{font-size:13px;color:#777;line-height:1.7}
-.row{
- display:flex;justify-content:space-between;
- align-items:center;gap:10px;margin:13px 0
-}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:13px 0}
 h3{font-size:19px;margin-bottom:15px}
 h4{font-size:17px;margin-bottom:7px}
-button{
- border:0;cursor:pointer;font-weight:bold;
- font-size:15px;border-radius:30px;
- padding:14px 17px;color:white;
- background:linear-gradient(135deg,#7924d8,#4e13ae)
-}
+button{border:0;cursor:pointer;font-weight:bold;font-size:15px;border-radius:30px;padding:14px 17px;color:white;background:linear-gradient(135deg,#7924d8,#4e13ae)}
 button:disabled{opacity:.55;cursor:not-allowed}
 .full{width:100%;margin-top:12px}
 .gold{background:linear-gradient(135deg,#ffbd18,#ed8100)}
@@ -78,11 +40,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .blue{background:linear-gradient(135deg,#3988f6,#1753d0)}
 .whitebtn{background:white;color:#7022bd;border:1px solid #e9d8ff}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.quick{
- text-align:center;padding:17px 5px;border-radius:24px;
- background:#ffffffdb;border:1px solid white;
- box-shadow:0 4px 15px #7131b51a;cursor:pointer
-}
+.quick{text-align:center;padding:17px 5px;border-radius:24px;background:#ffffffdb;border:1px solid white;box-shadow:0 4px 15px #7131b51a;cursor:pointer}
 .quick .emoji{font-size:28px;margin-bottom:9px}
 .quick b{font-size:14px}
 .stat{text-align:center;padding:23px 10px}
@@ -91,68 +49,35 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .adicon{font-size:43px;margin:10px}
 .progress{background:#e8dff1;height:12px;border-radius:20px;overflow:hidden;margin:14px 0}
 .progress span{display:block;height:100%;background:linear-gradient(90deg,#8429dc,#5013b5);width:0%}
-.task{
- display:flex;align-items:center;gap:12px;padding:16px 12px;
- margin:12px 0;background:#ffffffdc;border:1px solid white;border-radius:23px
-}
-.taskicon{
- width:55px;height:55px;flex-shrink:0;background:#e5f5ff;
- border-radius:18px;display:grid;place-items:center;font-size:25px
-}
+.task{display:flex;align-items:center;gap:12px;padding:16px 12px;margin:12px 0;background:#ffffffdc;border:1px solid white;border-radius:23px}
+.taskicon{width:55px;height:55px;flex-shrink:0;background:#e5f5ff;border-radius:18px;display:grid;place-items:center;font-size:25px}
 .taskinfo{flex:1;min-width:0}
 .taskinfo p{font-size:13px;color:#12a77e;margin-top:6px}
 .task button{padding:12px;font-size:12px}
 .refhero{text-align:center;padding:25px 16px}
-.refurl{
- background:#40117d;color:white;padding:15px 12px;
- border-radius:17px;margin:20px 0;overflow-wrap:anywhere;font-size:13px
-}
+.refurl{background:#40117d;color:white;padding:15px 12px;border-radius:17px;margin:20px 0;overflow-wrap:anywhere;font-size:13px}
 .refbuttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.notice{
- padding:17px;border:1px solid #d9b9ff;background:#f8f0ff;
- border-radius:20px;margin:14px 0;line-height:1.7
-}
-input,select{
- width:100%;padding:15px;margin:9px 0 14px;
- border:1px solid #d9c5ef;border-radius:14px;
- background:#fff;font-size:15px;outline:none
-}
+.notice{padding:17px;border:1px solid #d9b9ff;background:#f8f0ff;border-radius:20px;margin:14px 0;line-height:1.7}
+input,select{width:100%;padding:15px;margin:9px 0 14px;border:1px solid #d9c5ef;border-radius:14px;background:#fff;font-size:15px;outline:none}
 label{font-size:14px;font-weight:bold}
-nav{
- position:fixed;bottom:0;left:0;right:0;
- display:flex;justify-content:space-around;
- background:#ffffffed;border-radius:28px 28px 0 0;
- padding:12px 3px 9px;box-shadow:0 -5px 20px #5d249522;z-index:50
-}
-nav button{
- background:transparent;color:#42316e;padding:7px 2px;
- border-radius:12px;flex:1;font-size:12px
-}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#ffffffed;border-radius:28px 28px 0 0;padding:12px 3px 9px;box-shadow:0 -5px 20px #5d249522;z-index:50}
+nav button{background:transparent;color:#42316e;padding:7px 2px;border-radius:12px;flex:1;font-size:12px}
 nav button span{display:block;font-size:25px;margin-bottom:4px}
 nav button.active{color:#8729db}
-.welcome{
- position:fixed;inset:0;z-index:100;display:flex;
- align-items:center;justify-content:center;
- background:linear-gradient(135deg,#791cce,#d9b4ff);padding:20px
-}
-.welcome-box{
- background:white;padding:28px 20px;border-radius:28px;
- text-align:center;max-width:390px;width:100%
-}
+.welcome{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#791cce,#d9b4ff);padding:20px}
+.welcome-box{background:white;padding:28px 20px;border-radius:28px;text-align:center;max-width:390px;width:100%}
 .welcome-box h2{color:#7624c5;margin-bottom:15px}
 .welcome-box p{line-height:1.8;color:#555;margin-bottom:20px}
 .history-item{border-bottom:1px solid #eee;padding:13px 0}
 </style>
 </head>
-
 <body>
 
 <div class="welcome" id="welcome">
  <div class="welcome-box">
   <div style="font-size:45px">👑</div>
   <h2>Welcome to Daily Free!</h2>
-  <p>Daily Free পরিবারের পক্ষ থেকে আপনাকে স্বাগতম। ❤️<br>
-  বিজ্ঞাপন দেখুন, টাস্ক সম্পন্ন করুন এবং রিওয়ার্ড অর্জনের সুযোগ নিন।</p>
+  <p>Daily Free পরিবারের পক্ষ থেকে আপনাকে স্বাগতম। ❤️<br>বিজ্ঞাপন দেখুন, টাস্ক সম্পন্ন করুন এবং রিওয়ার্ড অর্জনের সুযোগ নিন।</p>
   <button class="gold full" onclick="closeWelcome()">🚀 START EARNING</button>
  </div>
 </div>
@@ -167,35 +92,28 @@ nav button.active{color:#8729db}
 <div class="container">
 
 <section class="page active" id="home">
- <div class="card" style="padding:12px;text-align:center">
-  🟢 LIVE &nbsp; Daily Free পরিবারের সঙ্গে থাকুন ❤️
- </div>
-
+ <div class="card" style="padding:12px;text-align:center">🟢 LIVE &nbsp; Daily Free পরিবারের সঙ্গে থাকুন ❤️</div>
  <div class="card hero">
   <h2>ভিডিও দেখে এবং টাস্ক করে আয় করুন Daily Free-তে!</h2>
   <p>বিভিন্ন কাজ সম্পন্ন করে রিওয়ার্ড সংগ্রহ করুন।</p>
   <div class="pill">💳 Minimum Withdraw ৳50.00</div>
  </div>
-
  <div class="grid2">
   <div class="quick" onclick="openPage('video')"><div class="emoji">📹</div><b>ভিডিও আয়</b></div>
   <div class="quick" onclick="openPage('tasks')"><div class="emoji">☑️</div><b>টাস্ক ও ভিজিট</b></div>
   <div class="quick" onclick="openPage('referral')"><div class="emoji">👥</div><b>রেফার আয়</b></div>
   <div class="quick" onclick="openPage('withdraw')"><div class="emoji">👛</div><b>সহজ উইথড্র</b></div>
  </div>
-
  <div class="card balance">
   <div class="row"><b>আপনার বর্তমান ব্যালেন্স</b><b>BDT</b></div>
   <h1 id="balance">৳0.00</h1>
   <div class="row"><span>মোট বিজ্ঞাপন: <b id="totalAds">0</b></span><span>রেফারেল: 0 জন</span></div>
  </div>
-
  <div class="card">
   <h3>🎁 দৈনিক ফ্রি বোনাস</h3>
   <p class="small">প্রতিদিন অ্যাপে প্রবেশ করে বোনাস সংগ্রহ করুন।</p>
   <button class="green full" onclick="dailyBonus()">🎁 বোনাস ক্লেইম করুন</button>
  </div>
-
  <div class="card">
   <h3>📢 অফিসিয়াল নোটিশ</h3>
   <p class="small">📣 সকল আপডেট পেতে আমাদের Telegram চ্যানেলে যুক্ত থাকুন।</p>
@@ -209,12 +127,10 @@ nav button.active{color:#8729db}
   <p>প্রতিটি বিজ্ঞাপন দেখার মাধ্যমে আপনার ওয়ালেটে টাকা যোগ হবে।</p>
   <div class="pill">প্রতি বিজ্ঞাপনে আয়: ৳0.04</div>
  </div>
-
  <div class="card adbox">
   <div class="adicon">🎬</div>
   <h2>ভিডিও বিজ্ঞাপন দেখুন</h2>
   <p class="small">বিজ্ঞাপন সম্পন্ন করে রিওয়ার্ড সংগ্রহ করুন।</p>
-
   <div class="notice">
    <div class="row"><b>আজকের দেখা বিজ্ঞাপন:</b><b id="todayAds">0 / 100</b></div>
    <div class="progress"><span id="progress"></span></div>
@@ -223,45 +139,32 @@ nav button.active{color:#8729db}
     <span>আজকের আয়: <b id="todayEarn">৳0.00</b></span>
    </div>
   </div>
-
-  <button class="gold full" id="watchBtn" onclick="watchAd()">👆 অ্যাড ক্লিক করুন</button>
+  <button class="gold full" id="watchBtn" onclick="watchAd()">👆 অ্যাড ক্লিক করুন (15S ভিজিট)</button>
   <p class="small" id="adMessage">বিজ্ঞাপন সম্পন্ন হলে রিওয়ার্ড যাচাই করা হবে।</p>
  </div>
-
  <div class="card">
   <h3>📺 বিজ্ঞাপন সংক্রান্ত নিয়ম</h3>
-  <p class="small">
-  ১. বিজ্ঞাপন শুরু করার পর নির্দেশনা অনুসরণ করুন।<br>
-  ২. বিজ্ঞাপন সম্পন্ন না হলে রিওয়ার্ড পাওয়া যাবে না।<br>
-  ৩. রিওয়ার্ড নিশ্চিত করতে Monetag-এর অনুমোদিত যাচাই প্রয়োজন।
-  </p>
+  <p class="small">১. বিজ্ঞাপন শুরু করার পর অপেক্ষা করুন।<br>২. ১৫ সেকেন্ডের আগে বন্ধ করলে রিওয়ার্ড দেওয়া হবে না।<br>৩. বিজ্ঞাপন সম্পন্ন না হলে কোনো টাকা যোগ হবে না।</p>
  </div>
 </section>
 
 <section class="page" id="tasks">
- <div class="card hero">
-  <h2>🌐 ওয়েবসাইট ভিজিট ও টাস্ক</h2>
-  <p>নির্দেশনা অনুযায়ী কাজ সম্পন্ন করুন।</p>
- </div>
-
+ <div class="card hero"><h2>🌐 ওয়েবসাইট ভিজিট ও টাস্ক</h2><p>নির্দেশনা অনুযায়ী কাজ সম্পন্ন করুন।</p></div>
  <div class="task">
   <div class="taskicon">🌐</div>
   <div class="taskinfo"><h4>Facebook Follow</h4><p>Reward ৳0.10</p></div>
   <button class="blue" onclick="taskOpen('facebook','https://www.facebook.com/share/1Cd1LkvVRi/')">Visit</button>
  </div>
-
  <div class="task">
   <div class="taskicon">📸</div>
   <div class="taskinfo"><h4>Instagram Follow</h4><p>Reward ৳0.10</p></div>
   <button class="blue" onclick="taskOpen('instagram','https://www.instagram.com/invites/contact/?utm_source=ig_contact_invite&utm_medium=copy_link&utm_content=x1e2qpc')">Visit</button>
  </div>
-
  <div class="task">
   <div class="taskicon">✈️</div>
   <div class="taskinfo"><h4>Telegram Channel</h4><p>Official Channel</p></div>
   <button class="blue" onclick="openLink('https://t.me/dailyfree01')">Visit</button>
  </div>
-
  <div class="card">
   <h3>📋 কাজের নিয়ম</h3>
   <p class="small">কাজের লিংকে প্রবেশ করে নির্দেশনা অনুসরণ করুন। প্রকৃত টাস্ক যাচাইয়ের জন্য সার্ভার সংযোগ প্রয়োজন।</p>
@@ -280,20 +183,13 @@ nav button.active{color:#8729db}
    <button class="green" onclick="shareReferral()">📤 শেয়ার করুন</button>
   </div>
  </div>
-
  <div class="grid2">
   <div class="card stat">👥 <p>মোট রেফারেল</p><strong id="refCount">0 জন</strong></div>
   <div class="card stat">💰 <p>রেফার থেকে আয়</p><strong id="refEarn">৳0.00</strong></div>
  </div>
-
  <div class="card">
   <h3>ℹ️ রেফারেল বোনাস পাওয়ার নিয়মাবলি</h3>
-  <p class="small">
-   ১. উপরের কপি বা শেয়ার বাটনে ক্লিক করে বন্ধুদের লিংক পাঠান।<br><br>
-   ২. আপনার লিংক থেকে বন্ধু যোগদান করবে।<br><br>
-   ৩. বন্ধু প্রয়োজনীয় কাজ সম্পন্ন করলে রেফারেল যাচাই করা যাবে।<br><br>
-   ৪. সফল রেফারেলের বোনাস সার্ভার থেকে প্রদান করতে হবে।
-  </p>
+  <p class="small">১. উপরের কপি বা শেয়ার বাটনে ক্লিক করে বন্ধুদের লিংক পাঠান।<br><br>২. আপনার লিংক থেকে বন্ধু যোগদান করবে।<br><br>৩. বন্ধু প্রয়োজনীয় কাজ সম্পন্ন করলে রেফারেল যাচাই করা যাবে।<br><br>৪. সফল রেফারেলের বোনাস সার্ভার থেকে প্রদান করতে হবে।</p>
  </div>
 </section>
 
@@ -303,7 +199,6 @@ nav button.active{color:#8729db}
   <h1 id="walletBalance">৳0.00</h1>
   <p>Minimum Withdraw ৳50.00</p>
  </div>
-
  <div class="card">
   <h3>💳 পেমেন্ট মেথড সিলেক্ট করুন</h3>
   <div class="grid2">
@@ -311,25 +206,17 @@ nav button.active{color:#8729db}
    <div class="quick" onclick="selectMethod('Nagad')"><div class="emoji">🟠</div><b>NAGAD</b></div>
    <div class="quick" style="grid-column:span 2" onclick="selectMethod('bKash')"><div class="emoji">💗</div><b>BKASH</b></div>
   </div>
-
-  <div class="notice">
-   🔒 <b>সেটআপ করা ওয়ালেট</b>
-   <p class="small">আপনার পেমেন্ট মাধ্যম নির্বাচন করুন।</p>
-  </div>
-
+  <div class="notice">🔒 <b>সেটআপ করা ওয়ালেট</b><p class="small">আপনার পেমেন্ট মাধ্যম নির্বাচন করুন।</p></div>
   <label>পেমেন্ট মাধ্যম</label>
   <select id="method">
    <option value="bKash">bKash</option>
    <option value="Nagad">Nagad</option>
    <option value="Mobile Recharge">Mobile Recharge</option>
   </select>
-
   <label>আপনার নম্বর</label>
   <input id="number" type="tel" placeholder="01XXXXXXXXX">
-
   <label>উত্তোলন পরিমাণ (টাকা)</label>
   <input id="amount" type="number" min="50" placeholder="Minimum ৳50">
-
   <button class="gold full" onclick="withdraw()">💳 SUBMIT WITHDRAW</button>
   <p class="small">উইথড্র আবেদন জমা দিতে নিরাপদ সার্ভার এবং অ্যাডমিন অনুমোদন প্রয়োজন।</p>
  </div>
@@ -345,10 +232,7 @@ nav button.active{color:#8729db}
 </section>
 
 <section class="page" id="history">
- <div class="card">
-  <h3>📜 Transaction History</h3>
-  <div id="historyList" class="small">এখনো কোনো লেনদেন নেই।</div>
- </div>
+ <div class="card"><h3>📜 Transaction History</h3><div id="historyList" class="small">এখনো কোনো লেনদেন নেই।</div></div>
 </section>
 
 </div>
@@ -381,14 +265,11 @@ function openPage(id,btn){
  const page=document.getElementById(id);
  if(!page)return;
  page.classList.add('active');
-
  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
  if(btn)btn.classList.add('active');
- else{
-  document.querySelectorAll('nav button').forEach(b=>{
-   if(b.getAttribute('onclick')?.includes("'"+id+"'"))b.classList.add('active');
-  });
- }
+ else document.querySelectorAll('nav button').forEach(b=>{
+  if(b.getAttribute('onclick')?.includes("'"+id+"'"))b.classList.add('active');
+ });
  window.scrollTo(0,0);
 }
 
@@ -397,9 +278,7 @@ function openLink(url){
  else window.open(url,'_blank');
 }
 
-function money(n){
- return '৳'+Number(n||0).toFixed(2);
-}
+function money(n){return '৳'+Number(n||0).toFixed(2);}
 
 function loadData(){
  try{
@@ -420,6 +299,7 @@ if(!Array.isArray(data.taskDone))data.taskDone=[];
 if(!Number.isFinite(Number(data.balance)))data.balance=0;
 if(!Number.isFinite(Number(data.todayAds)))data.todayAds=0;
 if(!Number.isFinite(Number(data.totalAds)))data.totalAds=0;
+if(!Number.isFinite(Number(data.todayEarn)))data.todayEarn=0;
 
 function save(){
  localStorage.setItem('dailyFreeAccount_v1',JSON.stringify(data));
@@ -443,6 +323,12 @@ function addHistory(type,amount){
  save();
 }
 
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
 let adRunning=false;
 
 function updateUI(){
@@ -454,13 +340,11 @@ function updateUI(){
  document.getElementById('todayAds').innerText=data.todayAds+' / '+DAILY_LIMIT;
  document.getElementById('todayEarn').innerText=money(data.todayEarn);
  document.getElementById('remaining').innerText=Math.max(0,DAILY_LIMIT-data.todayAds);
- document.getElementById('progress').style.width=
-  Math.min(100,data.todayAds/DAILY_LIMIT*100)+'%';
+ document.getElementById('progress').style.width=Math.min(100,data.todayAds/DAILY_LIMIT*100)+'%';
 
  const btn=document.getElementById('watchBtn');
  btn.disabled=adRunning||data.todayAds>=DAILY_LIMIT;
- btn.innerText=data.todayAds>=DAILY_LIMIT?
-  'আজকের সীমা শেষ':'👆 অ্যাড ক্লিক করুন';
+ btn.innerText=data.todayAds>=DAILY_LIMIT?'আজকের সীমা শেষ':'👆 অ্যাড ক্লিক করুন (15S ভিজিট)';
 
  document.getElementById('refCount').innerText='0 জন';
  document.getElementById('refEarn').innerText=money(0);
@@ -472,17 +356,6 @@ function updateUI(){
  ).join(''):'এখনো কোনো লেনদেন নেই।';
 }
 
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({
-  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- }[c]));
-}
-
-/*
-Monetag-এর সাধারণ Promise resolve-কে valued reward
-ধরে টাকা যোগ করা নিরাপদ নয়। প্রকৃত reward credit
-করতে Monetag-supported server-side postback প্রয়োজন।
-*/
 async function watchAd(){
  checkDate();
  if(adRunning)return;
@@ -500,22 +373,48 @@ async function watchAd(){
  adRunning=true;
  updateUI();
 
+ let seconds=15;
+ let timerFinished=false;
  const message=document.getElementById('adMessage');
- message.innerText='বিজ্ঞাপন চালু হচ্ছে...';
+
+ message.innerText='বিজ্ঞাপন দেখুন। বাকি সময়: 15 সেকেন্ড';
+
+ const timer=setInterval(()=>{
+  seconds--;
+  message.innerText='বিজ্ঞাপন দেখুন। বাকি সময়: '+Math.max(0,seconds)+' সেকেন্ড';
+
+  if(seconds<=0){
+   timerFinished=true;
+   clearInterval(timer);
+   message.innerText='১৫ সেকেন্ড পূর্ণ হয়েছে। বিজ্ঞাপন সম্পন্ন করুন...';
+  }
+ },1000);
 
  try{
   await window.show_11701410();
 
-  message.innerText=
-   'বিজ্ঞাপন শেষ হয়েছে। রিওয়ার্ড নিশ্চিত করতে সার্ভার যাচাই প্রয়োজন।';
+  if(!timerFinished){
+   throw new Error('15 second not completed');
+  }
 
-  alert('বিজ্ঞাপন দেখানো হয়েছে। রিওয়ার্ড যোগ করার জন্য Monetag server verification প্রয়োজন।');
+  data.balance=Number(data.balance||0)+REWARD_PER_AD;
+  data.todayEarn=Number(data.todayEarn||0)+REWARD_PER_AD;
+  data.todayAds=Number(data.todayAds||0)+1;
+  data.totalAds=Number(data.totalAds||0)+1;
+
+  addHistory('Advertisement Reward','+ '+money(REWARD_PER_AD));
+  save();
+  updateUI();
+
+  message.innerText='অভিনন্দন! আপনার রিওয়ার্ড যোগ হয়েছে।';
+  alert('অভিনন্দন! '+money(REWARD_PER_AD)+' যোগ হয়েছে।');
 
  }catch(e){
   console.error('Monetag error:',e);
-  message.innerText='বিজ্ঞাপন সম্পন্ন হয়নি। আবার চেষ্টা করুন।';
-  alert('বিজ্ঞাপন সম্পন্ন হয়নি অথবা বন্ধ হয়েছে।');
+  message.innerText='বিজ্ঞাপন সম্পন্ন হয়নি। কোনো টাকা যোগ হয়নি।';
+  alert('বিজ্ঞাপন সম্পন্ন হয়নি অথবা ১৫ সেকেন্ডের আগে বন্ধ হয়েছে।');
  }finally{
+  clearInterval(timer);
   adRunning=false;
   updateUI();
  }
@@ -527,7 +426,7 @@ function taskOpen(id,url){
   return;
  }
  openLink(url);
- alert('লিংক ভিজিট করুন। কাজ যাচাইয়ের পর সার্ভার থেকে রিওয়ার্ড দেওয়া যাবে।');
+ alert('লিংক ভিজিট করুন। কাজ যাচাইয়ের জন্য সার্ভার সংযোগ প্রয়োজন।');
 }
 
 function dailyBonus(){
@@ -560,14 +459,9 @@ function copyReferral(){
 function shareReferral(){
  const link=referralURL();
  if(tg&&tg.openTelegramLink){
-  tg.openTelegramLink(
-   'https://t.me/share/url?url='+encodeURIComponent(link)+
-   '&text='+encodeURIComponent('Daily Free-তে যুক্ত হোন!')
-  );
+  tg.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent('Daily Free-তে যুক্ত হোন!'));
  }else{
-  window.open('https://wa.me/?text='+encodeURIComponent(
-   'Daily Free-তে যুক্ত হোন: '+link
-  ),'_blank');
+  window.open('https://wa.me/?text='+encodeURIComponent('Daily Free-তে যুক্ত হোন: '+link),'_blank');
  }
 }
 
@@ -596,9 +490,7 @@ function withdraw(){
   return;
  }
 
- alert(
-  'উইথড্র আবেদন এখনো জমা হয়নি। Firebase এবং Admin approval সংযোগ প্রয়োজন।'
- );
+ alert('উইথড্র আবেদন জমা হয়নি। Firebase এবং Admin approval সংযোগ প্রয়োজন।');
 }
 
 function startInAppAds(){
@@ -606,7 +498,6 @@ function startInAppAds(){
   console.log('Monetag SDK not ready');
   return;
  }
-
  try{
   window.show_11701410({
    type:'inApp',
